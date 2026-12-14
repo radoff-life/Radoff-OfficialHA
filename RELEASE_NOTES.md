@@ -34,8 +34,12 @@ Prima release dell'integrazione mantenuta da Radoff. Richiede Home Assistant
   «Dalla 2.0.x»).
 - **Non eliminare l'integrazione e non scegliere «Elimina e disinstalla» per
   l'originale nel Marketplace**: cancellano la configurazione insieme a
-  device ed entità. Sostituisci invece i file con lo zip di questa release e
-  riavvia (README, «Switching from the original integration»).
+  device ed entità. Sostituisci solo il codice. Se l'originale viene dal
+  Marketplace, il Marketplace non installa *Radoff Official* al suo posto:
+  cancella a mano la cartella `custom_components/radoff`, riavvia, installa
+  *Radoff Official* dal Marketplace e riavvia. Se l'avevi installata a mano,
+  puoi anche sostituire i file con lo zip di questa release e riavviare
+  (README, «Switching from the original integration»).
 - Dopo l'aggiornamento una riparazione ti chiede di scegliere il dominio, una
   volta sola: fino ad allora l'integrazione non si carica. Poi un'altra
   riparazione propone di passare dalla password a una chiave di accesso.
@@ -100,8 +104,12 @@ Assistant 2026.11.0 or later.
   2.0.x").
 - **Do not delete the integration, and do not choose "Delete and uninstall"
   for the original in the Marketplace**: both delete its setup together with
-  its devices and entities. Replace the files with this release's zip
-  instead, and restart (README, "Switching from the original integration").
+  its devices and entities. Replace only the code. If the original comes
+  from the Marketplace, the Marketplace does not install *Radoff Official*
+  over it: delete the `custom_components/radoff` folder by hand, restart,
+  install *Radoff Official* from the Marketplace and restart. If you
+  installed it by hand, you can also replace the files with this release's
+  zip and restart (README, "Switching from the original integration").
 - After the update a repair asks you to pick your domain, once: until you
   do, the integration does not load. Another repair then offers to switch
   from your password to an access key.

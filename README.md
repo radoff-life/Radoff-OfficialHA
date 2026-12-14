@@ -332,16 +332,41 @@ This integration continues the one first published as
 so installing this one in place of the original keeps your configuration,
 which is migrated on the first start.
 
-- Do **not** delete the Radoff integration under **Settings → Devices &
-  Services**, and do not choose **Delete and uninstall** for the original in
-  the Marketplace: both delete its setup together with its devices and
-  entities.
-- Replace the files instead: install this integration manually (see
-  "Installation") over the existing `custom_components/radoff` folder, and
-  restart.
-- The Marketplace keeps listing the original repository as downloaded. If it
-  offers an update for it, do not install it: that would put the original
-  files back.
+Do **not** delete the Radoff integration under **Settings → Devices &
+Services**, and do not uninstall the original from the Marketplace (its
+**Delete and uninstall**): both delete its setup together with its devices
+and entities. Replace only the code.
+
+**If you installed the original from the Marketplace** (or from HACS before
+Home Assistant 2026.11), the Marketplace does not install *Radoff Official*
+over it: it answers that the `radoff` directory belongs to
+`raelix/HA-Radoff-integration`. Remove the original's files by hand first:
+
+1. In your Home Assistant config directory (see "Manually" under
+   "Installation"), delete the `custom_components/radoff` folder, and
+   restart Home Assistant. Your Radoff setup, with its devices, entities and
+   history, is kept, but it does not load until step 2. Home Assistant
+   raises a repair, *Integration radoff not found*: do not choose **Remove
+   previous configurations** there, which deletes the setup with its devices
+   and entities.
+2. Install *Radoff Official* from the Marketplace (see "With the Marketplace
+   (HACS)" under "Installation"), and restart Home Assistant.
+
+After the restart, two repairs under **Settings → System → Repairs** ask you
+to pick your domain and to switch to an access key (see "What the update
+changes" below). The Marketplace no longer lists the original as downloaded:
+it lists *Radoff Official*, and offers its updates.
+
+If you installed the original from the Marketplace but already replaced the
+files by hand, as an earlier version of this README said, the Marketplace
+still lists the original as downloaded: do not install its updates, which
+would put the original files back. To move to *Radoff Official* in the
+Marketplace, follow the two steps above.
+
+**If you installed the original by hand**, either follow the same two steps,
+to get later updates from the Marketplace, or install this integration
+manually (see "Installation") over the existing `custom_components/radoff`
+folder, and restart.
 
 ### What the update changes
 
