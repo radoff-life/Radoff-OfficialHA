@@ -1,0 +1,73 @@
+name: "CI"
+
+on:
+  push:
+    branches:
+      - "main"
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  # The Python line Home Assistant requires.
+  PYTHON_VERSION: "3.14"
+
+jobs:
+  lint:
+    name: "Lint"
+    runs-on: "ubuntu-latest"
+    steps:
+      - name: "Checkout the repository"
+        uses: "actions/checkout@v7.0.1"
+
+      - name: "Set up uv"
+        uses: "astral-sh/setup-uv@v10.4.2"
+
+      - name: "Install the requirements"
+        run: |
+          uv venv --python "${PYTHON_VERSION}" .venv
+          uv pip install -r requirements.txt -r requirements-test.txt
+          echo "${PWD}/.venv/bin" >> "${GITHUB_PATH}"
+
+      - name: "Lint"
+        run: "./scripts/lint --check"
+
+  mypy:
+    name: "Mypy"
+    runs-on: "ubuntu-latest"
+    steps:
+      - name: "Checkout the repository"
+        uses: "actions/checkout@v7.0.1"
+
+      - name: "Set up uv"
+        uses: "astral-sh/setup-uv@v10.4.2"
+
+      - name: "Install the requirements"
+        run: |
+          uv venv --python "${PYTHON_VERSION}" .venv
+          uv pip install -r requirements.txt -r requirements-test.txt
+          echo "${PWD}/.venv/bin" >> "${GITHUB_PATH}"
+
+      - name: "Mypy"
+        run: "./scripts/typecheck"
+
+  test:
+    name: "Test"
+    runs-on: "ubuntu-latest"
+    steps:
+      - name: "Checkout the repository"
+        uses: "actions/checkout@v7.0.1"
+
+      - name: "Set up uv"
+        uses: "astral-sh/setup-uv@v10.4.2"
+
+      - name: "Install the requirements"
+        run: |
+          uv venv --python "${PYTHON_VERSION}" .venv
+          uv pip install -r requirements.txt -r requirements-test.txt
+          echo "${PWD}/.venv/bin" >> "${GITHUB_PATH}"
+
+      - name: "Test"
+        run: "pytest"

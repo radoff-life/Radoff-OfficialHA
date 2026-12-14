@@ -1,0 +1,101 @@
+{
+  "devices": [
+    {
+      "name": "Soggiorno",
+      "serial_number": "EE33FF",
+      "device_type": "nowplus",
+      "entities": [
+        {
+          "unique_id": "radoff-EE33FF-tvoc",
+          "entity_id": "sensor.soggiorno_vocs",
+          "slug": "tvoc"
+        },
+        {
+          "unique_id": "radoff-EE33FF-eco2",
+          "entity_id": "sensor.soggiorno_anidride_carbonica",
+          "slug": "eco2"
+        },
+        {
+          "unique_id": "radoff-EE33FF-pm10",
+          "entity_id": "sensor.soggiorno_pm10",
+          "slug": "pm10"
+        },
+        {
+          "unique_id": "radoff-EE33FF-pm25",
+          "entity_id": "sensor.soggiorno_pm2_5",
+          "slug": "pm25"
+        },
+        {
+          "unique_id": "radoff-EE33FF-pm1",
+          "entity_id": "sensor.soggiorno_pm1",
+          "slug": "pm1"
+        },
+        {
+          "unique_id": "radoff-EE33FF-internal_temperature",
+          "entity_id": "sensor.soggiorno_temperatura",
+          "slug": "internal_temperature"
+        },
+        {
+          "unique_id": "radoff-EE33FF-relative_humidity",
+          "entity_id": "sensor.soggiorno_umidita",
+          "slug": "relative_humidity"
+        },
+        {
+          "unique_id": "radoff-EE33FF-pressure",
+          "entity_id": "sensor.soggiorno_pressione",
+          "slug": "pressure"
+        },
+        {
+          "unique_id": "radoff-EE33FF-aqi_value",
+          "entity_id": "sensor.soggiorno_qualita_aria",
+          "slug": "aqi_value"
+        },
+        {
+          "unique_id": "radoff-EE33FF-tvoc-index",
+          "entity_id": "sensor.soggiorno_vocs_indice",
+          "slug": "tvoc-index"
+        },
+        {
+          "unique_id": "radoff-EE33FF-eco2-index",
+          "entity_id": "sensor.soggiorno_co2_indice",
+          "slug": "eco2-index"
+        },
+        {
+          "unique_id": "radoff-EE33FF-pm10-index",
+          "entity_id": "sensor.soggiorno_pm10_indice",
+          "slug": "pm10-index"
+        },
+        {
+          "unique_id": "radoff-EE33FF-pm25-index",
+          "entity_id": "sensor.soggiorno_pm2_5_indice",
+          "slug": "pm25-index"
+        },
+        {
+          "unique_id": "radoff-EE33FF-pm1-index",
+          "entity_id": "sensor.soggiorno_pm1_indice",
+          "slug": "pm1-index"
+        },
+        {
+          "unique_id": "radoff-EE33FF-internal_temperature-index",
+          "entity_id": "sensor.soggiorno_temperatura_indice",
+          "slug": "internal_temperature-index"
+        },
+        {
+          "unique_id": "radoff-EE33FF-relative_humidity-index",
+          "entity_id": "sensor.soggiorno_umidita_indice",
+          "slug": "relative_humidity-index"
+        },
+        {
+          "unique_id": "radoff-EE33FF-last_data_received",
+          "entity_id": "sensor.soggiorno_ultimi_dati_ricevuti",
+          "slug": "last_data_received"
+        },
+        {
+          "unique_id": "radoff-EE33FF-cloud_connection",
+          "entity_id": "binary_sensor.soggiorno_connessione_cloud",
+          "slug": "cloud_connection"
+        }
+      ]
+    }
+  ]
+}

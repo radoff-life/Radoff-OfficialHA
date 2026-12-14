@@ -1,0 +1,8 @@
+{
+    "name": "Radoff Official",
+    "hide_default_branch": false,
+    "homeassistant": "2026.11.0",
+    "render_readme": true,
+    "zip_release": true,
+    "filename": "radoff.zip"
+}

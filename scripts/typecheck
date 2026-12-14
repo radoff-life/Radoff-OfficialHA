@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+#
+# Type checks custom_components/radoff with mypy in strict mode, with the
+# options in mypy.ini.
+#
+#   ./scripts/typecheck
+#
+# mypy runs through uvx, pinned to the version Home Assistant core pins in
+# its requirements_test.txt for the release in requirements.txt: a new mypy
+# release does not change the result, and the pin moves by hand with that
+# release. mypy itself runs on Python 3.14, since const.py uses the PEP 758
+# syntax, which it parses only from that version. It reads the installed
+# packages of `.venv/bin/python` when the repository has that environment,
+# else of the `python3` on PATH: either must have requirements.txt
+# installed. Needs uv, and network access to PyPI the first time.
+#
+# It checks the integration only, not tests/ nor scripts/.
+
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+
+python=".venv/bin/python"
+if [[ ! -x "${python}" ]]; then
+    python="$(command -v python3)"
+fi
+
+uvx --python 3.14 mypy==2.4.0 --python-executable "${python}" custom_components/radoff

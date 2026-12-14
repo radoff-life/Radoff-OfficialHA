@@ -1,0 +1,21 @@
+{
+  "email": "user@example.com",
+  "domains": [
+    {
+      "domain": {
+        "prefix": "home1234",
+        "name": "Home",
+        "type": "customer",
+        "parent_domain_prefix": "root0000",
+        "created_at": "2026-01-05T09:10:11"
+      },
+      "role": {
+        "code": "user",
+        "name": "User",
+        "description": "Standard user access"
+      },
+      "assigned_at": "2026-01-05T09:12:40"
+    }
+  ],
+  "pagination": { "page": 1, "page_size": 20, "total": 1, "total_pages": 1 }
+}

@@ -1,0 +1,51 @@
+{
+  "devices": [
+    {
+      "serial_number": "SNS-0000-0001",
+      "type": "sense",
+      "type_display_name": null,
+      "name": "Bedroom",
+      "status": "active",
+      "room_slug": "test-domain-1-flat_bedroom",
+      "domain_prefix": "test-domain-1",
+      "created_at": "2026-08-14T09:21:05",
+      "updated_at": "2026-02-03T08:15:47",
+      "room_name": "Unassigned",
+      "building_slug": "test-domain-1-flat",
+      "building_name": "Unassigned",
+      "connection_status": "connected",
+      "connection_status_updated_at": "2026-02-03T08:14:30",
+      "latitude": 45.1,
+      "longitude": 9.2,
+      "notes": "",
+      "firmware_version": "0.3.1",
+      "icon_color_variant_id": null,
+      "config_status": "confirmed",
+      "managed_by_device_serial": null,
+      "controller_of_device_serial": null,
+      "color": null,
+      "icon_image": null,
+      "telemetry": {
+        "aqi_value": 1.8,
+        "device_type": "sense",
+        "eco2": 820.0,
+        "internal_temperature": 19.4,
+        "pm1": 2.5,
+        "pm10": 6.5,
+        "pm25": 4.5,
+        "pressure": 99870.0,
+        "radon_bqm3": 250.0,
+        "relative_humidity": 52.0,
+        "tvoc": 75.0,
+        "timestamp": "2026-02-03T08:16:12.204Z"
+      },
+      "controller_of_device": null
+    }
+  ],
+  "pagination": {
+    "page": 1,
+    "page_size": 200,
+    "total": 1,
+    "total_pages": 1
+  }
+}

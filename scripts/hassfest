@@ -1,0 +1,62 @@
+#!/usr/bin/env bash
+#
+# Validates custom_components/radoff with hassfest, the Home Assistant
+# validator that the official hassfest container runs, without Docker.
+#
+#   ./scripts/hassfest
+#
+# hassfest is not published as a package: it lives in the Home Assistant core
+# repository. The script fetches the core sources at the tag `homeassistant`
+# is pinned to in requirements.txt (sparse, shallow clone), installs them with
+# the tools the container uses into a throwaway virtual environment, and runs
+# the same validation as the container. Pinning the tag keeps the result
+# reproducible: the container tracks the development branch of core.
+#
+# Needs uv and network access to github.com and PyPI. Everything is written
+# under a temporary directory, removed on exit. HASSFEST_PYTHON selects the
+# interpreter for the environment (default 3.14).
+#
+# It does not run the HACS validation, and it does not check the brand images
+# outside custom_components/radoff.
+
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+
+repo="${PWD}"
+
+# `pin package file` prints the version `package==` is pinned to in `file`.
+pin() {
+    local version
+    version="$(awk -F'==' -v package="$1" '$1 == package { print $2 }' "$2")"
+    if [[ -z "${version}" ]]; then
+        echo "hassfest: ${1} is not pinned with == in ${2}" >&2
+        exit 1
+    fi
+    echo "${version}"
+}
+
+ha_version="$(pin homeassistant requirements.txt)"
+
+work="$(mktemp -d)"
+trap 'rm -rf "${work}"' EXIT
+
+echo "hassfest: Home Assistant core ${ha_version}"
+git -c advice.detachedHead=false clone --quiet --depth 1 --branch "${ha_version}" \
+    --filter=blob:none --sparse https://github.com/home-assistant/core.git "${work}/core"
+git -C "${work}/core" sparse-checkout set --no-cone \
+    '/homeassistant/' '/script/' '/packages/hassfest/' '/pyproject.toml' '/requirements*.txt'
+
+uv venv --quiet --python "${HASSFEST_PYTHON:-3.14}" "${work}/venv"
+export VIRTUAL_ENV="${work}/venv"
+uv pip install --quiet \
+    "homeassistant==${ha_version}" \
+    "pipdeptree==$(pin pipdeptree "${work}/core/requirements_test.txt")" \
+    "tqdm==$(pin tqdm "${work}/core/requirements_test.txt")" \
+    "ruff==$(pin ruff "${work}/core/requirements_test_pre_commit.txt")"
+uv pip install --quiet --no-deps --config-settings editable_mode=compat \
+    -e "${work}/core/packages/hassfest"
+
+cd "${work}/core"
+"${work}/venv/bin/python" -m script.hassfest --action validate \
+    --integration-path "${repo}/custom_components/radoff"

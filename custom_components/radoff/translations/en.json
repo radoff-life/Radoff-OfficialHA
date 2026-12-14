@@ -1,0 +1,391 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "Device is already configured",
+      "already_in_progress": "This is already being configured. Finish the existing configuration before starting again.",
+      "no_domains": "This account has no domain available. Please contact Radoff support before retrying.",
+      "reauth_successful": "Re-authentication was successful",
+      "unsupported_challenge": "Your Radoff account still has the temporary password from the invitation email. Sign in once to the Radoff app or website and choose your own password, then try adding the integration again with it.",
+      "reauth_unsupported_challenge": "Your Radoff account still has the temporary password from the invitation email. Sign in once to the Radoff app or website and choose your own password, then reload the integration, and Home Assistant will ask for your password again if it is still needed."
+    },
+    "error": {
+      "cannot_connect": "Failed to connect",
+      "invalid_auth": "Invalid authentication",
+      "unknown": "Unexpected error",
+      "too_many_keys": "Your Radoff account already uses Home Assistant on five installations, the most it can. Remove the Radoff integration from another Home Assistant, or ask Radoff support to revoke one of its access keys, then try again."
+    },
+    "step": {
+      "user": {
+        "data": {
+          "password": "Password",
+          "username": "Username"
+        },
+        "data_description": {
+          "username": "The email address of your Radoff account, the one you sign in to the Radoff app with.",
+          "password": "The password of your Radoff account. It is used only during this setup, to create an access key for this Home Assistant, and is not stored."
+        }
+      },
+      "domain": {
+        "title": "Select domain",
+        "description": "Your Radoff account has access to more than one domain. Select the one Home Assistant should use.",
+        "data": {
+          "domain_prefix": "Domain"
+        },
+        "data_description": {
+          "domain_prefix": "The Radoff domain whose devices Home Assistant should read; only its Now+ and Sense devices are added."
+        }
+      },
+      "no_supported_devices": {
+        "title": "No supported device in this domain",
+        "description": "The selected Radoff domain has no Now+ or Sense device. This integration supports those two types only, so devices of any other type, such as Now, Sismoff or City, are left out and it has nothing to show for now. Submit to add the integration anyway. A Now+ or a Sense added to the domain later in the Radoff app appears at the next poll."
+      },
+      "reauth_confirm": {
+        "title": "Reauthenticate Radoff",
+        "description": "Radoff needs the password of {username} again to reconnect this integration. Where Radoff supports it, the password is used once to create an access key for this Home Assistant and is not stored.",
+        "data": {
+          "password": "Password"
+        },
+        "data_description": {
+          "password": "The current password of this Radoff account."
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Radoff options",
+        "description": "Changing any of these options reloads the integration to apply it immediately.",
+        "data": {
+          "scan_interval": "Polling interval (seconds)",
+          "generate_index": "Generate index entities"
+        },
+        "data_description": {
+          "scan_interval": "How often to poll the Radoff API, in seconds. Minimum 60, default 300. A Radoff device sends one message per minute (and its radon figure covers at least five), so polling faster returns the same reading twice - it does not make the data fresher.",
+          "generate_index": "Also create a qualitative *_index sensor (e.g. Excellent, Good, ...) alongside applicable measurements."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "cloud_connection": {
+        "name": "Cloud connection"
+      },
+      "radon_above_reference": {
+        "name": "Radon above reference level (indicative)"
+      }
+    },
+    "select": {
+      "radon_reference_level": {
+        "name": "Radon reference level",
+        "state": {
+          "100": "100 Bq/m³",
+          "200": "200 Bq/m³",
+          "300": "300 Bq/m³"
+        }
+      }
+    },
+    "sensor": {
+      "aqi_value": {
+        "name": "Air Quality"
+      },
+      "radon_bqm3": {
+        "name": "Radon"
+      },
+      "eco2": {
+        "name": "Co2"
+      },
+      "co": {
+        "name": "Carbon Monoxide"
+      },
+      "ch4": {
+        "name": "Methane"
+      },
+      "tvoc": {
+        "name": "VOCs"
+      },
+      "pm1": {
+        "name": "PM1"
+      },
+      "pm25": {
+        "name": "PM2.5"
+      },
+      "pm10": {
+        "name": "PM10"
+      },
+      "internal_temperature": {
+        "name": "Temperature"
+      },
+      "relative_humidity": {
+        "name": "Humidity"
+      },
+      "pressure": {
+        "name": "Pressure"
+      },
+      "aqi_value_index": {
+        "name": "Air Quality Index",
+        "state": {
+          "excellent": "Excellent",
+          "high": "Good",
+          "good": "Acceptable",
+          "poor": "Poor",
+          "terrible": "Critical"
+        }
+      },
+      "radon_bqm3_index": {
+        "name": "Radon Index",
+        "state": {
+          "excellent": "Optimal",
+          "high": "Acceptable",
+          "good": "Moderate",
+          "poor": "High",
+          "terrible": "Critical"
+        }
+      },
+      "eco2_index": {
+        "name": "CO2 Index",
+        "state": {
+          "excellent": "Optimal",
+          "high": "Acceptable",
+          "good": "Moderate",
+          "poor": "High",
+          "terrible": "Critical"
+        }
+      },
+      "co_index": {
+        "name": "Carbon Monoxide Index",
+        "state": {
+          "excellent": "Optimal",
+          "high": "Acceptable",
+          "good": "Moderate",
+          "poor": "High",
+          "terrible": "Critical"
+        }
+      },
+      "ch4_index": {
+        "name": "Methane Index",
+        "state": {
+          "excellent": "Optimal",
+          "high": "Acceptable",
+          "good": "Moderate",
+          "poor": "High",
+          "terrible": "Critical"
+        }
+      },
+      "tvoc_index": {
+        "name": "VOCs Index",
+        "state": {
+          "excellent": "Optimal",
+          "high": "Acceptable",
+          "good": "Moderate",
+          "poor": "High",
+          "terrible": "Critical"
+        }
+      },
+      "pm1_index": {
+        "name": "PM1 Index",
+        "state": {
+          "excellent": "Optimal",
+          "high": "Acceptable",
+          "good": "Moderate",
+          "poor": "High",
+          "terrible": "Critical"
+        }
+      },
+      "pm25_index": {
+        "name": "PM2.5 Index",
+        "state": {
+          "excellent": "Optimal",
+          "high": "Acceptable",
+          "good": "Moderate",
+          "poor": "High",
+          "terrible": "Critical"
+        }
+      },
+      "pm10_index": {
+        "name": "PM10 Index",
+        "state": {
+          "excellent": "Optimal",
+          "high": "Acceptable",
+          "good": "Moderate",
+          "poor": "High",
+          "terrible": "Critical"
+        }
+      },
+      "internal_temperature_index": {
+        "name": "Temperature Index",
+        "state": {
+          "low": "Low",
+          "good": "Optimal",
+          "high": "High"
+        }
+      },
+      "relative_humidity_index": {
+        "name": "Humidity Index",
+        "state": {
+          "low": "Low",
+          "good": "Optimal",
+          "high": "High"
+        }
+      },
+      "last_data_received": {
+        "name": "Last data received"
+      },
+      "radon_average_24h": {
+        "name": "Radon 24h average"
+      },
+      "radon_average_7d": {
+        "name": "Radon 7-day average"
+      },
+      "radon_average_30d": {
+        "name": "Radon 30-day average"
+      },
+      "radon_average_annual": {
+        "name": "Radon annual average (indicative)"
+      },
+      "radon_peak_24h": {
+        "name": "Radon 24h peak"
+      }
+    }
+  },
+  "issues": {
+    "missing_domain_prefix": {
+      "title": "Radoff does not know which domain to use for {username}",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Finish setting up Radoff",
+            "description": "The Radoff configuration for {username} does not have a domain this version of the integration can use, so it cannot load. That is expected for a configuration created before this integration supported accounts with access to more than one domain, and for one created against the previous version of the Radoff API, whose domain identifiers this version no longer accepts. Submit to sign in with the credentials already stored for this configuration and look up the domains your account can reach; if there is more than one, you will be asked which to use. Nothing is changed until then. Your devices, their history and your automations are not affected."
+          },
+          "domain": {
+            "title": "Select domain",
+            "description": "Your Radoff account has access to more than one domain. Select the one Home Assistant should use.",
+            "data": {
+              "domain_prefix": "Domain"
+            },
+            "data_description": {
+              "domain_prefix": "The Radoff domain whose devices Home Assistant should read; only its Now+ and Sense devices are added."
+            }
+          }
+        },
+        "abort": {
+          "entry_not_found": "That Radoff configuration no longer exists, so there is nothing left to repair.",
+          "cannot_connect": "Could not reach the Radoff service. Check your connection and start this repair again.",
+          "invalid_auth": "The password or access key stored for this configuration is no longer valid. Reauthenticate Radoff first, then start this repair again.",
+          "unsupported_challenge": "Your Radoff account still has the temporary password from the invitation email. Sign in once to the Radoff app or website and choose your own password, then start this repair again.",
+          "no_domains": "This account has no domain available. Please contact Radoff support before retrying.",
+          "unknown": "Unexpected error"
+        }
+      }
+    },
+    "domain_access_denied": {
+      "title": "Radoff denied access to the domain used for {username}",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Select a Radoff domain again",
+            "description": "The Radoff account {username} can no longer access the domain saved in this configuration, so its devices cannot be read. The sign-in is still valid - it is the domain that changed. Submit to look up the domains your account can reach now and select one; if there is only one, it is applied straight away. Your devices, their history and your automations are kept."
+          },
+          "domain": {
+            "title": "Select domain",
+            "description": "Your Radoff account has access to more than one domain. Select the one Home Assistant should use.",
+            "data": {
+              "domain_prefix": "Domain"
+            },
+            "data_description": {
+              "domain_prefix": "The Radoff domain whose devices Home Assistant should read; only its Now+ and Sense devices are added."
+            }
+          }
+        },
+        "abort": {
+          "entry_not_found": "That Radoff configuration no longer exists, so there is nothing left to repair.",
+          "cannot_connect": "Could not reach the Radoff service. Check your connection and start this repair again.",
+          "invalid_auth": "The password or access key stored for this configuration is no longer valid. Reauthenticate Radoff first, then start this repair again.",
+          "unsupported_challenge": "Your Radoff account still has the temporary password from the invitation email. Sign in once to the Radoff app or website and choose your own password, then start this repair again.",
+          "no_domains": "This account has no domain available. Please contact Radoff support before retrying.",
+          "unknown": "Unexpected error"
+        }
+      }
+    },
+    "unsupported_devices": {
+      "title": "Radoff devices no longer supported for {username}",
+      "description": "This version of the integration supports Radoff Now+ and Sense devices only. These devices of the account {username}, added by an earlier version, are of another type and no longer receive data: {devices}. They are not deleted automatically, so that their history and the automations that use them are not lost without your consent. When you no longer need them, open Settings > Devices & services > Devices, select each one and choose Delete. This repair goes away once they are all removed."
+    },
+    "switch_to_api_key": {
+      "title": "Stop storing the Radoff password of {username}",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Switch to an access key",
+            "description": "This Radoff configuration still stores the password of {username}. Radoff can give this Home Assistant its own access key instead: submit to sign in once with the stored password and create the key. The password is deleted as soon as the key has read your devices. Your devices, their history and your automations are not affected."
+          }
+        },
+        "abort": {
+          "entry_not_found": "That Radoff configuration no longer exists, so there is nothing left to repair.",
+          "cannot_connect": "Could not reach the Radoff service. Check your connection and start this repair again.",
+          "invalid_auth": "The password stored for this configuration is no longer valid. Reauthenticate Radoff: that also switches it to an access key.",
+          "too_many_keys": "[%key:component::radoff::config::error::too_many_keys%]",
+          "unknown": "Unexpected error"
+        }
+      }
+    },
+    "api_key_not_ready": {
+      "title": "The Radoff access key of {username} is not active yet",
+      "description": "Radoff has refused the access key of {username} as not yet active for more than 30 minutes, so its devices are not being read. A new account's first key normally becomes active within a minute. If this repair does not go away by itself, contact Radoff support. It disappears as soon as the key works."
+    }
+  },
+  "exceptions": {
+    "missing_domain_prefix": {
+      "message": "This Radoff configuration does not have a domain this version of the integration can use, so it cannot load. Open Settings > System > Repairs and complete the pending Radoff repair."
+    },
+    "domain_access_denied": {
+      "message": "The Radoff account can no longer access the domain saved in this configuration, so its devices cannot be read. The credentials are still valid - it is the domain that changed. Open Settings > System > Repairs and complete the pending Radoff repair to select a domain the account can reach; your devices and their history are kept."
+    },
+    "update_timeout": {
+      "message": "Radoff did not answer within {seconds} seconds; the next poll will try again."
+    },
+    "request_timeout": {
+      "message": "Radoff did not answer in time: {error}"
+    },
+    "auth_challenge_required": {
+      "message": "Radoff now asks this account for a sign-in step the integration cannot complete: {error}"
+    },
+    "auth_invalid": {
+      "message": "The Radoff credentials are no longer valid: {error}"
+    },
+    "auth_expired": {
+      "message": "The Radoff session expired and will be renewed on the next poll: {error}"
+    },
+    "auth_unavailable": {
+      "message": "The Radoff sign-in service is temporarily unavailable: {error}"
+    },
+    "api_key_not_ready": {
+      "message": "The Radoff API key is not active yet: {error}"
+    },
+    "rate_limited": {
+      "message": "Radoff asked to slow down: {error}"
+    },
+    "auth_error": {
+      "message": "Radoff refused the request: {error}"
+    },
+    "server_error": {
+      "message": "The Radoff server reported an error: {error}"
+    },
+    "connection_error": {
+      "message": "Radoff could not be reached: {error}"
+    },
+    "unexpected_error": {
+      "message": "Unexpected error while reading the Radoff devices: {error}"
+    },
+    "schema_rate_limited": {
+      "message": "Radoff asked to slow down while the measurement schema was loading: {error}"
+    },
+    "schema_unavailable": {
+      "message": "The Radoff measurement schema could not be loaded: {error}"
+    },
+    "recorder_unreadable": {
+      "message": "The Home Assistant recorder database could not be read, so the radon averages cannot be computed."
+    }
+  }
+}

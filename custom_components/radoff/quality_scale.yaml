@@ -1,0 +1,117 @@
+rules:
+  # Bronze
+  action-setup:
+    status: exempt
+    comment: The integration registers no actions of its own.
+  appropriate-polling:
+    status: exempt
+    comment: >-
+      The poll interval is a user option, from 60 to 3600 seconds. The
+      default, 300, leaves room in the daily request quota that all the
+      installations of one Radoff account share.
+  brands: done
+  common-modules: done
+  config-flow: done
+  config-flow-test-coverage:
+    status: todo
+    comment: >-
+      config_flow.py is at 99%: the one uncovered line is a guard that no flow
+      reaches, because the user step always sets the API first. It stays
+      uncovered rather than tested by calling a private method.
+  dependency-transparency:
+    status: todo
+    comment: >-
+      The API client imports botocore directly, but the manifest does not
+      require it: it only arrives through pycognito.
+  docs-actions:
+    status: exempt
+    comment: The integration registers no actions of its own.
+  docs-conditions:
+    status: exempt
+    comment: The integration registers no conditions of its own.
+  docs-high-level-description: done
+  docs-installation-instructions: done
+  docs-removal-instructions: done
+  docs-triggers:
+    status: exempt
+    comment: >-
+      The integration provides no triggers of its own; the automations in the
+      README use Home Assistant's own triggers.
+  entity-event-setup: done
+  entity-unique-id: done
+  has-entity-name: done
+  runtime-data: done
+  test-before-configure: done
+  test-before-setup: done
+  unique-config-entry: done
+
+  # Silver
+  action-exceptions:
+    status: done
+    comment: >-
+      The only entity action, choosing the radon reference level, stores the
+      chosen option locally and has no failure to report.
+  config-entry-unloading: done
+  docs-configuration-parameters: done
+  docs-installation-parameters: done
+  entity-unavailable: done
+  integration-owner: done
+  log-when-unavailable: done
+  parallel-updates: done
+  reauthentication-flow: done
+  test-coverage: done
+
+  # Gold
+  devices: done
+  diagnostics: done
+  discovery:
+    status: exempt
+    comment: >-
+      Radoff devices talk only to the Radoff cloud, which is the only thing
+      the integration connects to; there is nothing to discover locally.
+  discovery-update-info:
+    status: exempt
+    comment: >-
+      Radoff devices talk only to the Radoff cloud, which is the only thing
+      the integration connects to; there is nothing to discover locally.
+  docs-data-update: done
+  docs-examples: done
+  docs-known-limitations: done
+  docs-supported-devices: done
+  docs-supported-functions: done
+  docs-troubleshooting: done
+  docs-use-cases: done
+  dynamic-devices: done
+  entity-category: done
+  entity-device-class: done
+  entity-disabled-by-default: done
+  entity-translations:
+    status: done
+    comment: >-
+      A measurement the API serves without a description in its schema is
+      named after its field, since no translation can exist for it.
+  exception-translations: done
+  icon-translations: done
+  reconfiguration-flow:
+    status: exempt
+    comment: >-
+      The credentials (API key or password) are replaced by the
+      re-authentication flow; the domain is chosen at setup and fixed by the
+      domain repair flow.
+  repair-issues: done
+  stale-devices:
+    status: exempt
+    comment: >-
+      Removal is manual by choice: an API anomaly that left a device out of
+      the poll would otherwise delete its radon history.
+
+  # Platinum
+  async-dependency:
+    status: exempt
+    comment: The API client is built on requests, which is synchronous.
+  inject-websession:
+    status: exempt
+    comment: >-
+      The API client is built on requests, which cannot use Home Assistant's
+      aiohttp session.
+  strict-typing: done

@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+#
+# Formats and lints the repository with the ruff on PATH and the rules in
+# .ruff.toml.
+#
+#   ./scripts/lint            rewrite: `ruff format .`, then `ruff check . --fix`
+#   ./scripts/lint --check    report only, as CI runs it: fails on any file
+#                             ruff would reformat or any finding, changes nothing
+#
+# It does not check types (scripts/typecheck) nor the integration manifest
+# (scripts/hassfest).
+
+set -e
+
+cd "$(dirname "$0")/.."
+
+if [[ "${1:-}" == "--check" ]]; then
+    # Both run, so one report does not hide the other.
+    status=0
+    ruff format --check . || status=1
+    ruff check . || status=1
+    exit "${status}"
+else
+    ruff format .
+    ruff check . --fix
+fi

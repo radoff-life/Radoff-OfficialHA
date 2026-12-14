@@ -1,0 +1,127 @@
+{
+  "entity": {
+    "sensor": {
+      "aqi_value_index": {
+        "default": "mdi:emoticon-neutral-outline",
+        "state": {
+          "excellent": "mdi:emoticon-excited-outline",
+          "high": "mdi:emoticon-happy-outline",
+          "good": "mdi:emoticon-neutral-outline",
+          "poor": "mdi:emoticon-sad-outline",
+          "terrible": "mdi:emoticon-dead-outline"
+        }
+      },
+      "radon_bqm3_index": {
+        "default": "mdi:emoticon-neutral-outline",
+        "state": {
+          "excellent": "mdi:emoticon-excited-outline",
+          "high": "mdi:emoticon-happy-outline",
+          "good": "mdi:emoticon-neutral-outline",
+          "poor": "mdi:emoticon-sad-outline",
+          "terrible": "mdi:emoticon-dead-outline"
+        }
+      },
+      "eco2_index": {
+        "default": "mdi:emoticon-neutral-outline",
+        "state": {
+          "excellent": "mdi:emoticon-excited-outline",
+          "high": "mdi:emoticon-happy-outline",
+          "good": "mdi:emoticon-neutral-outline",
+          "poor": "mdi:emoticon-sad-outline",
+          "terrible": "mdi:emoticon-dead-outline"
+        }
+      },
+      "co_index": {
+        "default": "mdi:emoticon-neutral-outline",
+        "state": {
+          "excellent": "mdi:emoticon-excited-outline",
+          "high": "mdi:emoticon-happy-outline",
+          "good": "mdi:emoticon-neutral-outline",
+          "poor": "mdi:emoticon-sad-outline",
+          "terrible": "mdi:emoticon-dead-outline"
+        }
+      },
+      "ch4_index": {
+        "default": "mdi:emoticon-neutral-outline",
+        "state": {
+          "excellent": "mdi:emoticon-excited-outline",
+          "high": "mdi:emoticon-happy-outline",
+          "good": "mdi:emoticon-neutral-outline",
+          "poor": "mdi:emoticon-sad-outline",
+          "terrible": "mdi:emoticon-dead-outline"
+        }
+      },
+      "tvoc_index": {
+        "default": "mdi:emoticon-neutral-outline",
+        "state": {
+          "excellent": "mdi:emoticon-excited-outline",
+          "high": "mdi:emoticon-happy-outline",
+          "good": "mdi:emoticon-neutral-outline",
+          "poor": "mdi:emoticon-sad-outline",
+          "terrible": "mdi:emoticon-dead-outline"
+        }
+      },
+      "pm1_index": {
+        "default": "mdi:emoticon-neutral-outline",
+        "state": {
+          "excellent": "mdi:emoticon-excited-outline",
+          "high": "mdi:emoticon-happy-outline",
+          "good": "mdi:emoticon-neutral-outline",
+          "poor": "mdi:emoticon-sad-outline",
+          "terrible": "mdi:emoticon-dead-outline"
+        }
+      },
+      "pm25_index": {
+        "default": "mdi:emoticon-neutral-outline",
+        "state": {
+          "excellent": "mdi:emoticon-excited-outline",
+          "high": "mdi:emoticon-happy-outline",
+          "good": "mdi:emoticon-neutral-outline",
+          "poor": "mdi:emoticon-sad-outline",
+          "terrible": "mdi:emoticon-dead-outline"
+        }
+      },
+      "pm10_index": {
+        "default": "mdi:emoticon-neutral-outline",
+        "state": {
+          "excellent": "mdi:emoticon-excited-outline",
+          "high": "mdi:emoticon-happy-outline",
+          "good": "mdi:emoticon-neutral-outline",
+          "poor": "mdi:emoticon-sad-outline",
+          "terrible": "mdi:emoticon-dead-outline"
+        }
+      },
+      "internal_temperature_index": {
+        "default": "mdi:check-circle-outline",
+        "state": {
+          "low": "mdi:arrow-down-circle-outline",
+          "good": "mdi:check-circle-outline",
+          "high": "mdi:arrow-up-circle-outline"
+        }
+      },
+      "relative_humidity_index": {
+        "default": "mdi:check-circle-outline",
+        "state": {
+          "low": "mdi:arrow-down-circle-outline",
+          "good": "mdi:check-circle-outline",
+          "high": "mdi:arrow-up-circle-outline"
+        }
+      },
+      "radon_average_24h": {
+        "default": "mdi:radioactive"
+      },
+      "radon_average_7d": {
+        "default": "mdi:radioactive"
+      },
+      "radon_average_30d": {
+        "default": "mdi:radioactive"
+      },
+      "radon_average_annual": {
+        "default": "mdi:radioactive"
+      },
+      "radon_peak_24h": {
+        "default": "mdi:radioactive"
+      }
+    }
+  }
+}

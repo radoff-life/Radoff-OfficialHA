@@ -1,0 +1,5 @@
+{
+  "error": "bad_request",
+  "message": "Missing required request parameters: [domain_prefix]",
+  "request_id": "00000000-0000-4000-8000-000000000008"
+}

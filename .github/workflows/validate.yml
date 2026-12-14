@@ -1,0 +1,33 @@
+name: "Validate"
+
+on:
+  push:
+    branches:
+      - "main"
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  hassfest:
+    # The official action, on the latest Home Assistant: the same check
+    # hacs/default runs on a new repository.
+    name: "Hassfest"
+    runs-on: "ubuntu-latest"
+    steps:
+      - name: "Checkout the repository"
+        uses: "actions/checkout@v7.0.1"
+
+      - name: "Run hassfest validation"
+        uses: "home-assistant/actions/hassfest@master"
+
+  hacs:
+    name: "HACS"
+    runs-on: "ubuntu-latest"
+    steps:
+      - name: "Run HACS validation"
+        uses: "hacs/action@main"
+        with:
+          category: "integration"

@@ -1,0 +1,38 @@
+{
+  "email": "user@example.com",
+  "domains": [
+    {
+      "domain": {
+        "prefix": "home1234",
+        "name": "Home",
+        "type": "customer",
+        "parent_domain_prefix": "root0000",
+        "created_at": "2026-01-05T09:10:11"
+      },
+      "role": { "code": "user", "name": "User", "description": "Standard user access" },
+      "assigned_at": "2026-01-05T09:12:40"
+    },
+    {
+      "domain": {
+        "prefix": "office56",
+        "name": "Office",
+        "type": "customer",
+        "parent_domain_prefix": "root0000",
+        "created_at": "2026-04-09T12:52:06"
+      },
+      "role": { "code": "admin", "name": "Admin", "description": "Administrator" },
+      "assigned_at": "2026-04-09T12:53:36"
+    },
+    {
+      "domain": {
+        "prefix": "nameless",
+        "type": "customer",
+        "parent_domain_prefix": "root0000",
+        "created_at": "2026-04-09T12:54:06"
+      },
+      "role": { "code": "user", "name": "User", "description": "Standard user access" },
+      "assigned_at": "2026-04-09T12:55:36"
+    }
+  ],
+  "pagination": { "page": 1, "page_size": 20, "total": 3, "total_pages": 1 }
+}

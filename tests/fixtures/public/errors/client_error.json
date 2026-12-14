@@ -1,0 +1,5 @@
+{
+  "error": "client_error",
+  "message": "Invalid key=value pair (missing equal-sign) in Authorization header (hashed with SHA-256 and encoded with Base64): 'U3ludGhldGljSGFzaE9mVGhlQXV0aG9yaXphdGlvbkg='.",
+  "request_id": "00000000-0000-4000-8000-000000000007"
+}

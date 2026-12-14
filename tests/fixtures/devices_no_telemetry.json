@@ -1,0 +1,37 @@
+{
+  "devices": [
+    {
+      "serial_number": "SER-0000-0001",
+      "type": "nowplus",
+      "name": "Living Room",
+      "status": "active",
+      "room_slug": "test-domain-1-flat_living",
+      "domain_prefix": "test-domain-1",
+      "created_at": "2026-09-01T10:07:42",
+      "updated_at": "2026-01-20T17:40:12",
+      "room_name": "Unassigned",
+      "building_slug": "test-domain-1-flat",
+      "building_name": "Unassigned",
+      "connection_status": "connected",
+      "connection_status_updated_at": "2026-01-20T17:39:05",
+      "latitude": 45.1,
+      "longitude": 9.2,
+      "notes": null,
+      "firmware_version": "0.3.1",
+      "icon_color_variant_id": null,
+      "config_status": "confirmed",
+      "managed_by_device_serial": null,
+      "controller_of_device_serial": null,
+      "color": null,
+      "icon_image": null,
+      "telemetry": null,
+      "controller_of_device": null
+    }
+  ],
+  "pagination": {
+    "page": 1,
+    "page_size": 200,
+    "total": 1,
+    "total_pages": 1
+  }
+}

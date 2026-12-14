@@ -1,0 +1,19 @@
+{
+  "domain": "radoff",
+  "name": "Radoff",
+  "after_dependencies": ["recorder"],
+  "categories": ["sensors.air_quality"],
+  "codeowners": [
+    "@radoff-life/radoff"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/radoff-life/Radoff-OfficialHA",
+  "integration_type": "hub",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/radoff-life/Radoff-OfficialHA/issues",
+  "loggers": ["custom_components.radoff"],
+  "quality_scale": "custom",
+  "requirements": ["pycognito==2024.5.1"],
+  "single_config_entry": false,
+  "version": "0.1.0"
+}

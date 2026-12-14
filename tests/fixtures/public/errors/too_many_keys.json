@@ -1,0 +1,14 @@
+{
+  "error": "too_many_keys",
+  "message": "At most 5 active installations per user. Remove the integration from another Home Assistant instance, or revoke a key.",
+  "keys": [
+    {
+      "key_id": "11111111111111111111111111111111",
+      "label": "Home Assistant",
+      "status": "active",
+      "created_at": "2026-06-01T08:00:00+00:00",
+      "last_used_at": "2026-11-27T10:10:00+00:00"
+    }
+  ],
+  "request_id": "00000000-0000-4000-8000-000000000010"
+}
