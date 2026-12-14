@@ -327,8 +327,8 @@ authentication or fixing a repair.
 
 ### Switching from the original integration
 
-This integration continues the one first published as
-`raelix/HA-Radoff-integration` (see "License"). Both use the domain `radoff`,
+This integration is based on `raelix/HA-Radoff-integration` (see
+"License"). Both use the domain `radoff`,
 so installing this one in place of the original keeps your configuration,
 which is migrated on the first start.
 
@@ -601,8 +601,8 @@ versioning conventions used in this repository.
 
 ## License
 
-This integration was originally written by [@raelix](https://github.com/raelix);
-Radoff took it over and rewrote it.
+This integration is based on the code of [@raelix](https://github.com/raelix)
+(`raelix/HA-Radoff-integration`, MIT License), rewritten by Radoff.
 
 This project is licensed under the MIT License - see [LICENSE](LICENSE) for
 details. See [NOTICE](NOTICE.md) for attribution to the `integration_blueprint`
